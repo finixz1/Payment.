@@ -103,9 +103,6 @@
     teleAdmin:   "Finixz1",   
 
     /* 💳 NOMOR PEMBAYARAN */
-    danaNumber:  "085801027839",
-    danaName:    "Danil",
-
     gopayNumber: "085784078389",
     gopayName:   "FINIXZ MARKET",
         
@@ -332,33 +329,7 @@
         
         <!-- KOLOM KIRI: E-WALLET -->
         <div class="space-y-4 flex flex-col">
-          
-          <!-- DANA CARD -->
-          <div class="brutal-card p-4">
-            <div class="flex items-center gap-3 mb-3">
-              <div class="w-10 h-10 rounded-lg bg-white border-2 border-black flex items-center justify-center overflow-hidden">
-  <img src="https://files.catbox.moe/bqizpz.png" alt="DANA" class="w-full h-full object-contain p-1">
-              </div>
-              <div>
-                <h3 class="font-black text-sm text-black uppercase">Transfer DANA</h3>
-              </div>
-            </div>
-
-            <div class="brutal-card-inner p-3">
-              <p class="text-[10px] font-bold text-gray-500 uppercase mb-1">Nomor Resmi</p>
-              <div class="flex items-center justify-between gap-2">
-                <span id="dana-number" class="text-lg font-black text-black tracking-widest">—</span>
-                <button onclick="copyDana()" class="brutal-btn px-3 py-1.5 rounded-lg bg-brutYellow text-black font-black text-xs flex items-center gap-1">
-                  Salin
-                </button>
-              </div>
-              <div class="mt-2 pt-2 border-t-2 border-black flex items-center justify-between text-xs">
-                <span class="text-gray-500 font-bold">A/N:</span>
-                <span id="dana-name" class="font-black text-black">—</span>
-              </div>
-            </div>
-          </div>
-
+        
           <!-- GOPAY CARD -->
           <div class="brutal-card p-4">
             <div class="flex items-center gap-3 mb-3">
@@ -468,8 +439,6 @@
       setText('drawer-owner-name', C.ownerName);
 
       // Isi Data E-Wallet
-      setText('dana-number', C.danaNumber);
-      setText('dana-name', C.danaName);
       setText('gopay-number', C.gopayNumber);
       setText('gopay-name', C.gopayName);
       
@@ -673,13 +642,7 @@
         showToast('Gagal menyalin, salin manual.');
       }
       document.body.removeChild(ta);
-    }
-
-    function copyDana() {
-      const n = window.FINIXZ_CONFIG.danaNumber || document.getElementById('dana-number').textContent.trim();
-      copyTextToClipboard(n, 'Nomor DANA disalin!');
-    }
-
+    } 
     function copyGopay() {
       const n = window.FINIXZ_CONFIG.gopayNumber || document.getElementById('gopay-number').textContent.trim();
       copyTextToClipboard(n, 'Nomor GoPay disalin!');
